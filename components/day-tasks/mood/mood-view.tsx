@@ -38,26 +38,25 @@ export const MoodView = memo(
         </>
       )}
 
-      {image && (
-        <Box className="flex-1">
+      {image?.uri ? (
+        <Box>
           {isImageLoading && (
-            <Box
-              className="absolute bg-blueGray-100 opacity-60 top-0 bottom-0 left-0 right-0 z-2">
+            <Box className="absolute bg-blueGray-100 opacity-60 top-0 bottom-0 left-0 right-0 z-2">
               <Loader size="large" />
             </Box>
           )}
           <AnimatedView style={{ zIndex: 1 }} show={!isImageLoading}>
-              <Box className="h-[300px] w-full">
+            <Box className="h-[300px] w-full">
               <Image
                 size="full"
-                src={image?.uri}
+                source={{ uri: image.uri }}
                 alt={t("common.photo")}
                 resizeMode="contain"
               />
             </Box>
           </AnimatedView>
         </Box>
-      )}
+      ) : null}
 
       {isEditable && <ActionButtons onEdit={onEdit} onDelete={onDelete} />}
     </Box>

@@ -50,6 +50,13 @@ export default {
     exitAppMessage: "Do you want to exit the app?",
     exitAppConfirm: "Exit",
   },
+  appUpdate: {
+    title: "Update available",
+    message:
+      "Update app if you want the latest features.",
+    button: "Update",
+    later: "Not now",
+  },
   errors: {
     emptyText: "Text field cannot be empty",
     emptyImage: "Please select an image",
@@ -200,6 +207,9 @@ export default {
   },
   calendar: {
     lockedDayMessage: "This day unlocks on {{date}}.",
+    legendEmpty: "Neither task is done yet. It's all still ahead!",
+    legendHalf: "One of two tasks is done. Keep going!",
+    legendFull: "Both tasks are done. Time for tangerines!",
   },
   guide: {
     skip: "Skip",

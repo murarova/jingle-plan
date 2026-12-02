@@ -54,22 +54,23 @@ export const ImagePicker: React.FC<ImagePickerProps> = ({
     });
   };
 
-  const showPreview = Boolean(image) || isImageLoading;
+  const uri = image?.uri;
+  const showPreview = Boolean(uri) || isImageLoading;
 
   return (
     <Box>
       {showPreview && (
         <Box className="relative h-[300px] w-full overflow-hidden rounded-lg bg-ivory-badge">
-          {image && (
+          {uri ? (
             <Image
               size="full"
-              source={{ uri: image.uri }}
+              source={{ uri }}
               alt={t("common.photo")}
               onLoadEnd={() => setIsImageLoading(false)}
               onError={() => setIsImageLoading(false)}
               resizeMode="contain"
             />
-          )}
+          ) : null}
           {isImageLoading && <Loader size="large" absolute />}
         </Box>
       )}
@@ -81,7 +82,7 @@ export const ImagePicker: React.FC<ImagePickerProps> = ({
           isDisabled={isImageLoading}
         >
           <ButtonText>
-            {image ? t("common.pickAnother") : t("common.pickPhoto")}
+            {uri ? t("common.pickAnother") : t("common.pickPhoto")}
           </ButtonText>
         </Button>
       )}

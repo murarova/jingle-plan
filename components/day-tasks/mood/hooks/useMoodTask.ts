@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { Alert } from "react-native";
 import * as Haptics from "expo-haptics";
 import uuid from "react-native-uuid";
-import isEmpty from "lodash/isEmpty";
 import { TASK_CATEGORY, TaskOutputType } from "@/constants";
 import {
   useRemoveTaskMutation,
@@ -12,9 +11,16 @@ import {
 } from "../../../../services/api";
 import { useAppSelector } from "../../../../store/withTypes";
 import { useImage } from "../../../../hooks/useImage";
-import { MoodTaskData, TextImageData } from "@/types";
+import { ImageData, MoodTaskData, TextImageData } from "@/types";
 import { resolveErrorMessage } from "@/utils";
 import { useUnsavedChangesBlocker } from "../../../../hooks/useUnsavedChangesBlocker";
+
+function imageWithUri(image: ImageData | null | undefined) {
+  if (!image?.uri) {
+    return null;
+  }
+  return image;
+}
 
 interface UseMoodTaskProps {
   data: MoodTaskData | null;
@@ -38,26 +44,26 @@ export const useMoodTask = ({
 
   const { saveImage, setImage, image, isLoading, setIsLoading } = useImage();
   const dayMoodData = data ? data[day] : null;
+  const needsText =
+    taskOutputType === TaskOutputType.Text ||
+    taskOutputType === TaskOutputType.TextPhoto;
+  const needsImage =
+    taskOutputType === TaskOutputType.Image ||
+    taskOutputType === TaskOutputType.TextPhoto;
+  const savedImage = needsImage ? imageWithUri(dayMoodData?.image) : null;
 
   useEffect(() => {
-    if (isEmpty(dayMoodData)) {
-      setIsEditing(true);
-    } else {
+    const hasSavedContent = Boolean(dayMoodData?.text?.trim() || savedImage);
+
+    if (hasSavedContent) {
       setIsEditing(false);
+    } else {
+      setIsEditing(true);
     }
 
-    if (dayMoodData?.text) {
-      setText(dayMoodData.text);
-    } else {
-      setText("");
-    }
-
-    if (dayMoodData?.image) {
-      setImage(dayMoodData?.image);
-    } else {
-      setImage(null);
-    }
-  }, [dayMoodData, setImage]);
+    setText(dayMoodData?.text?.trim() ?? "");
+    setImage(savedImage);
+  }, [dayMoodData, savedImage, setImage]);
 
   const handleTaskRemove = useCallback(async () => {
     Alert.alert(t("common.delete"), t("messages.confirmDeleteTask"), [
@@ -74,8 +80,9 @@ export const useMoodTask = ({
               year: selectedYear,
             }).unwrap();
 
-            if (image) {
-              await deleteImage({ image, year: selectedYear }).unwrap();
+            const photo = imageWithUri(image);
+            if (photo) {
+              await deleteImage({ image: photo, year: selectedYear }).unwrap();
             }
 
             setText("");
@@ -101,35 +108,15 @@ export const useMoodTask = ({
   }, []);
 
   const handleCancel = useCallback(() => {
-    if (dayMoodData?.text) {
-      setText(dayMoodData.text);
-    } else {
-      setText("");
-    }
+    setText(dayMoodData?.text?.trim() ?? "");
 
-    if (dayMoodData?.image) {
-      setImage(dayMoodData.image);
-    } else {
-      setImage(null);
-    }
-
-    if (!dayMoodData?.text && !dayMoodData?.image) {
-      setIsEditing(true);
-    } else {
-      setIsEditing(false);
-    }
-  }, [dayMoodData, setImage]);
+    setImage(savedImage);
+    setIsEditing(!dayMoodData?.text?.trim() && !savedImage);
+  }, [dayMoodData, savedImage, setImage]);
 
   const unsavedChanges = Boolean(isEditing && (text || image));
 
   useUnsavedChangesBlocker(unsavedChanges);
-
-  const needsText =
-    taskOutputType === TaskOutputType.Text ||
-    taskOutputType === TaskOutputType.TextPhoto;
-  const needsImage =
-    taskOutputType === TaskOutputType.Image ||
-    taskOutputType === TaskOutputType.TextPhoto;
 
   const isEditable = needsText || needsImage;
 
@@ -139,32 +126,38 @@ export const useMoodTask = ({
       return;
     }
 
-    if (needsImage && !image) {
+    const currentImage = needsImage ? imageWithUri(image) : null;
+
+    if (needsImage && !currentImage) {
       Alert.alert(t("common.error"), t("errors.emptyImage"));
       return;
     }
 
-    if (needsText && needsImage && !text.trim() && !image) {
+    if (needsText && needsImage && !text.trim() && !currentImage) {
       Alert.alert(t("common.error"), t("errors.emptyTextAndImage"));
       return;
     }
 
     const id = dayMoodData?.id ?? uuid.v4().toString();
+    const imageToStore = needsImage ? currentImage : null;
 
     let updatedData: TextImageData = {
       id,
-      text,
-      image: image || null,
+      text: text.trim(),
+      image: imageToStore,
     };
 
     try {
-      if (image) {
+      if (imageToStore && imageToStore.uri !== savedImage?.uri) {
         const uri = await saveImage();
         if (!uri) {
           Alert.alert(t("common.error"), t("errors.generic"));
           return;
         }
-        updatedData.image = { ...image, uri };
+        updatedData = {
+          ...updatedData,
+          image: { ...imageToStore, uri },
+        };
       }
 
       await saveMoodTask({
@@ -188,10 +181,12 @@ export const useMoodTask = ({
       Alert.alert(t("common.error"), message);
     }
   }, [
-    taskOutputType,
+    needsImage,
+    needsText,
     text,
     image,
     dayMoodData,
+    savedImage,
     saveImage,
     saveMoodTask,
     day,

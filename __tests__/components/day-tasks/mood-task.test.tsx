@@ -3,7 +3,10 @@ import { Alert } from "react-native";
 import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 import { MoodTask } from "../../../components/day-tasks/mood/mood-task";
 import { renderWithProviders } from "../../utils/render";
-import { loggedInPreloadedState } from "../../utils/day-task-helpers";
+import {
+  loggedInPreloadedState,
+  mockSaveImageFn,
+} from "../../utils/day-task-helpers";
 import {
   mockSaveMoodTaskMutation,
   mockRemoveTaskMutation,
@@ -63,6 +66,8 @@ describe("MoodTask", () => {
         { preloadedState: loggedInPreloadedState }
       );
       expect(screen.getByPlaceholderText(TEXTAREA_PLACEHOLDER)).toBeTruthy();
+      expect(screen.getByText("Відмінити")).toBeTruthy();
+      expect(screen.getByText("Зберегти")).toBeTruthy();
     });
 
     it("blocks submit and alerts when text is empty", () => {
@@ -136,6 +141,49 @@ describe("MoodTask", () => {
       );
       fireEvent.press(screen.getByLabelText("Редагувати"));
       expect(screen.getByPlaceholderText(TEXTAREA_PLACEHOLDER)).toBeTruthy();
+      expect(screen.getByText("Відмінити")).toBeTruthy();
+      expect(screen.getByText("Зберегти")).toBeTruthy();
+      expect(screen.queryByLabelText("Редагувати")).toBeNull();
+      expect(screen.queryByLabelText("Видалити")).toBeNull();
+
+      fireEvent.press(screen.getByText("Відмінити"));
+      expect(screen.getByText("Saved mood note")).toBeTruthy();
+      expect(screen.getByLabelText("Редагувати")).toBeTruthy();
+    });
+
+    it("saves text when the stored image has no uri", async () => {
+      const data: MoodTaskData = {
+        [DAY]: {
+          id: "mood-1",
+          text: "Saved mood note",
+          image: { id: "img-without-uri" },
+        },
+      };
+
+      renderWithProviders(
+        <MoodTask data={data} day={DAY} taskOutputType={TaskOutputType.Text} />,
+        { preloadedState: loggedInPreloadedState }
+      );
+
+      fireEvent.press(screen.getByLabelText("Редагувати"));
+      fireEvent.changeText(
+        screen.getByPlaceholderText(TEXTAREA_PLACEHOLDER),
+        "One line"
+      );
+      fireEvent.press(screen.getByText("Зберегти"));
+
+      await waitFor(() => {
+        expect(saveMoodTaskTrigger).toHaveBeenCalledWith(
+          expect.objectContaining({
+            data: expect.objectContaining({
+              text: "One line",
+              image: null,
+            }),
+          })
+        );
+      });
+      expect(mockSaveImageFn).not.toHaveBeenCalled();
+      expect(alertSpy).not.toHaveBeenCalled();
     });
 
     it("removes the mood task after delete confirmation", async () => {

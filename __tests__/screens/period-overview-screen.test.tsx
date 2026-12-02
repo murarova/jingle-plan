@@ -102,6 +102,9 @@ describe("PeriodOverviewScreen", () => {
     });
     expect(screen.getByText("Відкрий усі дні з Jingle Plan+")).toBeTruthy();
     expect(screen.getByText("Оформити підписку")).toBeTruthy();
+    expect(
+      screen.queryByText("Жодне завдання ще не виконано. Все попереду!")
+    ).toBeNull();
   });
 
   it("hides the paywall banner on a previous year", () => {
@@ -115,6 +118,9 @@ describe("PeriodOverviewScreen", () => {
       },
     });
     expect(screen.queryByText("Відкрий усі дні з Jingle Plan+")).toBeNull();
+    expect(
+      screen.getByText("Жодне завдання ще не виконано. Все попереду!")
+    ).toBeTruthy();
   });
 
   it("hides the paywall banner for subscribers", () => {
@@ -127,6 +133,13 @@ describe("PeriodOverviewScreen", () => {
       preloadedState: currentSeasonState,
     });
     expect(screen.queryByText("Відкрий усі дні з Jingle Plan+")).toBeNull();
+    expect(
+      screen.getByText("Жодне завдання ще не виконано. Все попереду!")
+    ).toBeTruthy();
+    expect(
+      screen.getByText("Одне з двох завдань виконано. Так тримати!")
+    ).toBeTruthy();
+    expect(screen.getByText("Обидва завдання виконані. Можна їсти мандаринки!")).toBeTruthy();
   });
 
   it("navigates to the paywall screen from the banner", () => {

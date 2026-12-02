@@ -43,6 +43,9 @@ export default {
   },
   calendar: {
     lockedDayMessage: "Цей день відкриється {{date}}.",
+    legendEmpty: "Жодне завдання ще не виконано. Все попереду!",
+    legendHalf: "Одне з двох завдань виконано. Так тримати!",
+    legendFull: "Обидва завдання виконані. Можна їсти мандаринки!",
   },
   guide: {
     skip: "Пропустити",
@@ -179,6 +182,12 @@ export default {
     exitAppTitle: "Вихід",
     exitAppMessage: "Ви хочете вийти із застосунку?",
     exitAppConfirm: "Вийти",
+  },
+  appUpdate: {
+    title: "Доступне оновлення",
+    message: "Оновіть додаток, якщо хочете користуватися новими можливостями.",
+    button: "Оновити",
+    later: "Не зараз",
   },
   errors: {
     emptyText: "Текстове поле не може бути порожнім",

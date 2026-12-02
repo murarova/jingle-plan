@@ -3,8 +3,14 @@ import { Heading } from "@/ui/heading";
 import { Text } from "@/ui/text";
 import { Box } from "@/ui/box";
 import { memo } from "react";
+import { type TextStyle } from "react-native";
 import { TaskContext, SummaryContextData } from "@/types";
 import { CategoryToggle } from "@/components/common/category-toggle";
+
+const ratingIconStyle: TextStyle = {
+  fontSize: 22,
+  lineHeight: 32,
+};
 
 interface AccordionHeaderProps {
   context: TaskContext;
@@ -17,14 +23,16 @@ interface AccordionHeaderProps {
 export const AccordionHeaderContent = memo(
   ({ context, isExpanded, getRating, t, summary }: AccordionHeaderProps) => (
     <>
-      <AccordionTitleText>
-        <Box className="flex-row items-center">
-          <Heading size="md" className="mr-2 text-primaryText">
+      <Box className="min-w-0 flex-1 flex-row items-center gap-2">
+        <AccordionTitleText className="flex-none">
+          <Heading size="md" className="text-primaryText">
             {t(`context.${context}`)}
           </Heading>
-          <Text>{getRating(summary?.[context]?.rate)?.icon}</Text>
-        </Box>
-      </AccordionTitleText>
+        </AccordionTitleText>
+        <Text style={ratingIconStyle}>
+          {getRating(summary?.[context]?.rate)?.icon}
+        </Text>
+      </Box>
       <CategoryToggle isExpanded={isExpanded} />
     </>
   )

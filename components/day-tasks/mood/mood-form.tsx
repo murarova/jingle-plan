@@ -1,3 +1,4 @@
+import { HStack } from "@/ui/hstack";
 import { VStack } from "@/ui/vstack";
 import { useTranslation } from "react-i18next";
 import { memo } from "react";
@@ -24,6 +25,7 @@ export const MoodForm = memo(
     taskOutputType,
     onTextChange,
     onSubmit,
+    onCancel,
     image,
     isImageLoading,
     setImageLoading,
@@ -61,11 +63,19 @@ export const MoodForm = memo(
           />
         )}
         {isEditable && (
-          <AppButton
-            label={t("screens.tasksOfTheDay.submitBtnText")}
-            onPress={onSubmit}
-            className="mt-2"
-          />
+          <HStack className="mt-2 w-full gap-3">
+            <AppButton
+              variant="secondary"
+              label={t("common.cancel")}
+              onPress={onCancel}
+              className="min-w-0 flex-1 basis-0"
+            />
+            <AppButton
+              label={t("screens.tasksOfTheDay.submitBtnText")}
+              onPress={onSubmit}
+              className="min-w-0 flex-1 basis-0"
+            />
+          </HStack>
         )}
       </VStack>
     );

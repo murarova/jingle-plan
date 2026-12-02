@@ -23,6 +23,7 @@ import { typeRole } from "@/constants/typography";
 import { useAppSelector } from "../../store/withTypes";
 import { selectSelectedYear } from "../../store/appReducer";
 import { useCurrentDate } from "../../hooks/useCurrentDate";
+import { CalendarLegend } from "./calendar-legend";
 import { useAndroidExitConfirmation } from "./use-android-exit-confirmation";
 
 type NavigationProp = StackNavigationProp<
@@ -90,28 +91,30 @@ function PeriodOverviewScreen() {
                 />
               </Box>
             </Box>
-            {!isSubscriber &&
-              isSubscriptionResolved &&
-              !isAdmin &&
-              isLastYear && (
-                <Box className="mx-4 mt-3 gap-3 rounded-3xl border border-ivory-line bg-ivory-card p-5">
-                  <Text className={`${typeRole.cardHeading} text-primaryText`}>
-                    {t("paywall.lockedCalendarTitle")}
-                  </Text>
-                  <Text className={`${typeRole.secondary} text-secondaryText`}>
-                    {t("paywall.lockedCalendarDescription")}
-                  </Text>
-                  <AppButton
-                    label={t("paywall.goToStore")}
-                    onPress={() =>
-                      rootNav.navigate(SCREENS.PAYWALL, {
-                        placement: PAYWALL_PLACEMENTS.LOCKED_CALENDAR_CARD,
-                      })
-                    }
-                    className="self-start"
-                  />
-                </Box>
-              )}
+            {isSubscriptionResolved &&
+            isLastYear &&
+            !isSubscriber &&
+            !isAdmin ? (
+              <Box className="mx-4 mt-3 gap-3 rounded-3xl border border-ivory-line bg-ivory-card p-5">
+                <Text className={`${typeRole.cardHeading} text-primaryText`}>
+                  {t("paywall.lockedCalendarTitle")}
+                </Text>
+                <Text className={`${typeRole.secondary} text-secondaryText`}>
+                  {t("paywall.lockedCalendarDescription")}
+                </Text>
+                <AppButton
+                  label={t("paywall.goToStore")}
+                  onPress={() =>
+                    rootNav.navigate(SCREENS.PAYWALL, {
+                      placement: PAYWALL_PLACEMENTS.LOCKED_CALENDAR_CARD,
+                    })
+                  }
+                  className="self-start"
+                />
+              </Box>
+            ) : (
+              <CalendarLegend />
+            )}
           </ScrollView>
         </Box>
       )}
