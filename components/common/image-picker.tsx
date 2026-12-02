@@ -64,6 +64,7 @@ export const ImagePicker: React.FC<ImagePickerProps> = ({
             <Image
               size="full"
               source={{ uri: image.uri }}
+              alt={t("common.photo")}
               onLoadEnd={() => setIsImageLoading(false)}
               onError={() => setIsImageLoading(false)}
               resizeMode="contain"

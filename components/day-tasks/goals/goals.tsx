@@ -1,5 +1,5 @@
 import { Box } from "@/ui/box";
-import { memo, useMemo } from "react";
+import { memo, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { GoalsData } from "@/types";
 import { useGoals } from "./hooks/useGoals";
@@ -22,6 +22,7 @@ export const Goals = memo(({ context, data }: GoalsProps) => {
     handleCancel,
     handleTextChange,
   } = useGoals({ context, data });
+  const [autoFocusText, setAutoFocusText] = useState(false);
 
   const placeholderText = useMemo(
     () => t("screens.tasksOfTheDay.textareaPlaceholder"),
@@ -45,12 +46,16 @@ export const Goals = memo(({ context, data }: GoalsProps) => {
           onTextChange={handleTextChange}
           placeholderText={placeholderText}
           submitButtonText={submitButtonText}
+          autoFocus={autoFocusText}
         />
       ) : (
         <GoalsView
           text={text}
           emptyText={emptyText}
-          onEdit={handleEdit}
+          onEdit={() => {
+            setAutoFocusText(true);
+            handleEdit();
+          }}
           onDelete={handleRemove}
         />
       )}

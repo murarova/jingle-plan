@@ -2,12 +2,7 @@ import { VStack } from "@/ui/vstack";
 import { useTranslation } from "react-i18next";
 import { memo } from "react";
 import { TaskOutputType } from "@/constants";
-import {
-  AppButton,
-  AutoGrowingTextarea,
-  ImagePicker,
-  KeyboardAwareGroup,
-} from "../../common";
+import { AppButton, AutoGrowingTextarea, ImagePicker } from "../../common";
 
 interface MoodFormProps {
   text: string;
@@ -20,6 +15,7 @@ interface MoodFormProps {
   setImageLoading: (loading: boolean) => void;
   setImage: (image: any) => void;
   isEditable: boolean;
+  autoFocus?: boolean;
 }
 
 export const MoodForm = memo(
@@ -33,6 +29,7 @@ export const MoodForm = memo(
     setImageLoading,
     setImage,
     isEditable,
+    autoFocus = false,
   }: MoodFormProps) => {
     const { t } = useTranslation();
 
@@ -44,36 +41,35 @@ export const MoodForm = memo(
       taskOutputType === TaskOutputType.TextPhoto;
 
     return (
-      <KeyboardAwareGroup>
-        <VStack space="md" className="w-full">
-          {showText && (
-            <AutoGrowingTextarea
-              value={text}
-              onChangeText={onTextChange}
-              placeholder={t("screens.tasksOfTheDay.textareaPlaceholder")}
-              containerStyle={{ marginBottom: 16 }}
-            />
-          )}
-          {showImage && (
-            <ImagePicker
-              setIsImageLoading={setImageLoading}
-              isImageLoading={isImageLoading}
-              edit={true}
-              setImage={setImage}
-              image={image}
-            />
-          )}
-          {isEditable && (
-            <AppButton
-              label={t("screens.tasksOfTheDay.submitBtnText")}
-              onPress={onSubmit}
-              className="mt-2"
-            />
-          )}
-        </VStack>
-      </KeyboardAwareGroup>
+      <VStack space="md" className="w-full">
+        {showText && (
+          <AutoGrowingTextarea
+            value={text}
+            onChangeText={onTextChange}
+            autoFocus={autoFocus}
+            placeholder={t("screens.tasksOfTheDay.textareaPlaceholder")}
+            containerStyle={{ marginBottom: 16 }}
+          />
+        )}
+        {showImage && (
+          <ImagePicker
+            setIsImageLoading={setImageLoading}
+            isImageLoading={isImageLoading}
+            edit={true}
+            setImage={setImage}
+            image={image}
+          />
+        )}
+        {isEditable && (
+          <AppButton
+            label={t("screens.tasksOfTheDay.submitBtnText")}
+            onPress={onSubmit}
+            className="mt-2"
+          />
+        )}
+      </VStack>
     );
-  }
+  },
 );
 
 MoodForm.displayName = "MoodForm";

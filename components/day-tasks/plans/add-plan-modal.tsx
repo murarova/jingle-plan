@@ -123,11 +123,13 @@ export function AddPlanModal({
                 : t("screens.plansModal.addPlanTitle")}
             </Heading>
           </ModalHeader>
-          <ModalBody>
+          <ModalBody keyboardShouldPersistTaps="handled">
             <VStack space="md">
               <AutoGrowingTextarea
                 defaultValue={data?.text ?? ""}
                 onChangeText={handleTextChange}
+                autoFocus
+                scrollable
                 placeholder={t("screens.plansModal.placeholder")}
                 onSubmitEditing={handleSubmit}
               />

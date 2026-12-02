@@ -67,14 +67,14 @@ describe("MonthPhoto", () => {
         preloadedState: loggedInPreloadedState,
       });
       expect(screen.getByPlaceholderText(TEXTAREA_PLACEHOLDER)).toBeTruthy();
-      expect(screen.getByText("Готово")).toBeTruthy();
+      expect(screen.getByText("Зберегти")).toBeTruthy();
     });
 
     it("blocks submit and alerts when no image is selected", () => {
       renderWithProviders(<MonthPhoto context={CONTEXT} data={null} />, {
         preloadedState: loggedInPreloadedState,
       });
-      fireEvent.press(screen.getByText("Готово"));
+      fireEvent.press(screen.getByText("Зберегти"));
       expect(alertSpy).toHaveBeenCalledWith(
         "Помилка",
         "Будь ласка, оберіть зображення"
@@ -121,7 +121,7 @@ describe("MonthPhoto", () => {
         screen.getByPlaceholderText(TEXTAREA_PLACEHOLDER),
         "Updated caption"
       );
-      fireEvent.press(screen.getByText("Готово"));
+      fireEvent.press(screen.getByText("Зберегти"));
 
       await waitFor(() => {
         expect(saveTaskByCategoryTrigger).toHaveBeenCalledWith(

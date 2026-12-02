@@ -1,5 +1,5 @@
 import { Box } from "@/ui/box";
-import { memo } from "react";
+import { memo, useState } from "react";
 import { MonthPhotoData } from "@/types";
 import { MonthPhotoForm } from "./month-photo-form";
 import { MonthPhotoView } from "./month-photo-view";
@@ -24,6 +24,7 @@ export const MonthPhoto = memo(({ context, data }: MonthPhotoProps) => {
     handleCancel,
     handleTextChange,
   } = useMonthPhoto({ context, data });
+  const [autoFocusText, setAutoFocusText] = useState(false);
 
   return (
     <Box>
@@ -33,6 +34,7 @@ export const MonthPhoto = memo(({ context, data }: MonthPhotoProps) => {
           image={image}
           isImageLoading={isLoading}
           onTextChange={handleTextChange}
+          autoFocus={autoFocusText}
           onImageChange={setImage}
           onSubmit={handleTaskSubmit}
           onCancel={handleCancel}
@@ -43,7 +45,10 @@ export const MonthPhoto = memo(({ context, data }: MonthPhotoProps) => {
           image={image}
           text={text}
           isLoading={isLoading}
-          onEdit={handleEdit}
+          onEdit={() => {
+            setAutoFocusText(true);
+            handleEdit();
+          }}
           onDelete={handleTaskRemove}
           setIsImageLoading={setIsLoading}
         />

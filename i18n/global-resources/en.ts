@@ -2,6 +2,7 @@ export default {
   common: {
     back: "Back",
     pickPhoto: "Pick photo",
+    photo: "Photo",
     pickAnother: "Pick another",
     done: "Done",
     goToTheMainScreen: "Go to Main",
@@ -167,7 +168,7 @@ export default {
       dayTitle: "Task for today",
       moodTitle: "Task for the mood",
       textareaPlaceholder: "Your text goes here",
-      submitBtnText: "Done",
+      submitBtnText: "Save",
       editBtnText: "Edit",
       taskResult: "Task result",
       addPlanItem: "Add plan item",

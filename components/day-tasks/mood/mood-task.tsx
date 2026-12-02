@@ -1,6 +1,6 @@
 import { Divider } from "@/ui/divider";
 import { Box } from "@/ui/box";
-import { memo } from "react";
+import { memo, useState } from "react";
 import { TaskOutputType } from "@/constants";
 import { MoodTaskData } from "@/types";
 import { MoodForm } from "./mood-form";
@@ -28,6 +28,7 @@ export const MoodTask = memo(({ data, day, taskOutputType }: MoodProps) => {
     handleSubmit,
     isEditable,
   } = useMoodTask({ data, day, taskOutputType });
+  const [autoFocusText, setAutoFocusText] = useState(false);
 
   return (
     <Box>
@@ -43,6 +44,7 @@ export const MoodTask = memo(({ data, day, taskOutputType }: MoodProps) => {
           setImageLoading={setIsLoading}
           setImage={setImage}
           isEditable={isEditable}
+          autoFocus={autoFocusText}
         />
       ) : (
         <MoodView
@@ -50,7 +52,10 @@ export const MoodTask = memo(({ data, day, taskOutputType }: MoodProps) => {
           image={image}
           isImageLoading={isLoading}
           isEditable={isEditable}
-          onEdit={handleEdit}
+          onEdit={() => {
+            setAutoFocusText(true);
+            handleEdit();
+          }}
           onDelete={handleTaskRemove}
         />
       )}

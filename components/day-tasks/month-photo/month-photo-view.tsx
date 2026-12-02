@@ -2,6 +2,7 @@ import { Image } from "@/ui/image";
 import { Text } from "@/ui/text";
 import { Box } from "@/ui/box";
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import { ActionButtons, AnimatedView, Loader } from "../../common";
 import { ImageData } from "@/types";
 
@@ -23,6 +24,8 @@ export const MonthPhotoView = memo(
     onDelete,
     setIsImageLoading,
   }: MonthPhotoViewProps) => {
+    const { t } = useTranslation();
+
     return (
       <Box>
         {image && (
@@ -38,6 +41,7 @@ export const MonthPhotoView = memo(
                 <Image
                   size="full"
                   source={{ uri: image?.uri }}
+                  alt={t("common.photo")}
                   resizeMode="contain"
                   onLoadStart={() => setIsImageLoading(true)}
                   onLoadEnd={() => setIsImageLoading(false)}

@@ -70,7 +70,7 @@ describe("MoodTask", () => {
         <MoodTask data={null} day={DAY} taskOutputType={TaskOutputType.Text} />,
         { preloadedState: loggedInPreloadedState }
       );
-      fireEvent.press(screen.getByText("Готово"));
+      fireEvent.press(screen.getByText("Зберегти"));
       expect(alertSpy).toHaveBeenCalledWith(
         "Помилка",
         "Текстове поле не може бути порожнім"
@@ -87,7 +87,7 @@ describe("MoodTask", () => {
         screen.getByPlaceholderText(TEXTAREA_PLACEHOLDER),
         "Feeling calm"
       );
-      fireEvent.press(screen.getByText("Готово"));
+      fireEvent.press(screen.getByText("Зберегти"));
 
       await waitFor(() => {
         expect(saveMoodTaskTrigger).toHaveBeenCalledWith(
