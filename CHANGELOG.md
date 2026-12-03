@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.14.0](https://github.com/murarova/jingle-plan/compare/jingle-plan-v1.13.0...jingle-plan-v1.14.0) (2026-12-03)
+
+
+### Features
+
+* UI improvements ([#101](https://github.com/murarova/jingle-plan/issues/101)) ([bef71ab](https://github.com/murarova/jingle-plan/commit/bef71ab081669618cec6ebbd3ef3e4736e05b138))
+
+
+### Bug Fixes
+
+* send December daily notifications at 9:30 Kyiv ([#99](https://github.com/murarova/jingle-plan/issues/99)) ([921c6bb](https://github.com/murarova/jingle-plan/commit/921c6bbd757e55f13b0a1c362382c892aa1b95a3))
+
 ## [1.13.0](https://github.com/murarova/jingle-plan/compare/jingle-plan-v1.12.2...jingle-plan-v1.13.0) (2026-11-24)
 
 
