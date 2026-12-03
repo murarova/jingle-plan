@@ -45,14 +45,14 @@ describe("Summary", () => {
         preloadedState: loggedInPreloadedState,
       });
       expect(screen.getByPlaceholderText(TEXTAREA_PLACEHOLDER)).toBeTruthy();
-      expect(screen.getByText("Готово")).toBeTruthy();
+      expect(screen.getByText("Зберегти")).toBeTruthy();
     });
 
     it("blocks submit and alerts when text is empty", () => {
       renderWithProviders(<Summary context={CONTEXT} data={null} />, {
         preloadedState: loggedInPreloadedState,
       });
-      fireEvent.press(screen.getByText("Готово"));
+      fireEvent.press(screen.getByText("Зберегти"));
       expect(alertSpy).toHaveBeenCalledWith(
         "Помилка",
         "Текстове поле не може бути порожнім"
@@ -68,7 +68,7 @@ describe("Summary", () => {
         screen.getByPlaceholderText(TEXTAREA_PLACEHOLDER),
         "Feeling great today"
       );
-      fireEvent.press(screen.getByText("Готово"));
+      fireEvent.press(screen.getByText("Зберегти"));
 
       await waitFor(() => {
         expect(saveTaskByCategoryTrigger).toHaveBeenCalledWith(

@@ -1,6 +1,6 @@
 import { Text } from "@/ui/text";
 import { Box } from "@/ui/box";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { KeyboardAwareScroll, YoutubePlayer } from "../common";
 import { TaskItem } from "./task-item";
 import { DayTaskTab, TaskTabs } from "./task-tabs";
@@ -13,6 +13,7 @@ interface TaskListProps {
   moodTaskConfig: DayTaskConfig;
   currentDay: string;
   userData?: UserData | null;
+  header?: ReactNode;
 }
 
 export function TasksList({
@@ -22,6 +23,7 @@ export function TasksList({
   moodTaskConfig,
   currentDay,
   userData,
+  header,
 }: TaskListProps) {
   const [selectedTab, setSelectedTab] = useState<DayTaskTab>("day");
 
@@ -40,6 +42,7 @@ export function TasksList({
   return (
     <KeyboardAwareScroll>
       <Box className="gap-5 pb-5">
+        {header}
         {videoText && (
           <Box className="rounded-3xl border border-ivory-line bg-ivory-card p-5">
             <Text>{videoText}</Text>

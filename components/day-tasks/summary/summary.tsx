@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Box } from "@/ui/box";
 import { SummaryContextData } from "@/types";
 import { useSummary } from "./hooks/useSummary";
@@ -21,6 +22,7 @@ export function Summary({ context, data }: SummaryProps) {
     handleSubmit,
     handleTaskRemove,
   } = useSummary({ context, data });
+  const [autoFocusText, setAutoFocusText] = useState(false);
 
   return (
     <Box>
@@ -32,12 +34,16 @@ export function Summary({ context, data }: SummaryProps) {
           onRateChange={handleRateChange}
           onSubmit={handleSubmit}
           onCancel={handleCancel}
+          autoFocus={autoFocusText}
         />
       ) : (
         <SummaryView
           text={text}
           rate={rate}
-          onEdit={handleEdit}
+          onEdit={() => {
+            setAutoFocusText(true);
+            handleEdit();
+          }}
           onDelete={handleTaskRemove}
         />
       )}

@@ -2,6 +2,7 @@ import "react-native-gesture-handler";
 import "./global.css";
 import "./i18n/i18n";
 import "./navigation/fcm-background";
+import { useEffect } from "react";
 import { StatusBar } from "react-native";
 import { colors } from "@/constants/colors";
 import { Provider } from "react-redux";
@@ -17,8 +18,13 @@ import {
   UserGuideProvider,
 } from "./providers";
 import { RootNavigator } from "./navigation/RootNavigator";
+import { promptAppUpdateIfNeeded } from "@/utils/prompt-app-update";
 
 export default function App() {
+  useEffect(() => {
+    promptAppUpdateIfNeeded();
+  }, []);
+
   return (
     <SafeAreaProvider>
       <KeyboardProvider>

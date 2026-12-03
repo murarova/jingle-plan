@@ -1,12 +1,9 @@
 import { HStack } from "@/ui/hstack";
+import { VStack } from "@/ui/vstack";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { TaskContext } from "@/types";
-import {
-  AppButton,
-  AutoGrowingTextarea,
-  KeyboardAwareGroup,
-} from "../../components/common";
+import { AppButton, AutoGrowingTextarea } from "../../components/common";
 
 interface EditableContentProps {
   context: TaskContext;
@@ -21,7 +18,7 @@ export const EditableContent = memo(
     const { t } = useTranslation();
 
     return (
-      <KeyboardAwareGroup>
+      <VStack className="w-full">
         <AutoGrowingTextarea
           value={text}
           onChangeText={onTextChange}
@@ -40,9 +37,9 @@ export const EditableContent = memo(
             className="min-w-0 flex-1 basis-0"
           />
         </HStack>
-      </KeyboardAwareGroup>
+      </VStack>
     );
-  }
+  },
 );
 
 EditableContent.displayName = "EditableContent";

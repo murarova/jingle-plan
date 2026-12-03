@@ -2,6 +2,7 @@ export default {
   common: {
     back: "Back",
     pickPhoto: "Pick photo",
+    photo: "Photo",
     pickAnother: "Pick another",
     done: "Done",
     goToTheMainScreen: "Go to Main",
@@ -48,6 +49,13 @@ export default {
     exitAppTitle: "Exit",
     exitAppMessage: "Do you want to exit the app?",
     exitAppConfirm: "Exit",
+  },
+  appUpdate: {
+    title: "Update available",
+    message:
+      "Update app if you want the latest features.",
+    button: "Update",
+    later: "Not now",
   },
   errors: {
     emptyText: "Text field cannot be empty",
@@ -167,7 +175,7 @@ export default {
       dayTitle: "Task for today",
       moodTitle: "Task for the mood",
       textareaPlaceholder: "Your text goes here",
-      submitBtnText: "Done",
+      submitBtnText: "Save",
       editBtnText: "Edit",
       taskResult: "Task result",
       addPlanItem: "Add plan item",
@@ -199,6 +207,11 @@ export default {
   },
   calendar: {
     lockedDayMessage: "This day unlocks on {{date}}.",
+    legendTitle: "What do the circles mean?",
+    legendClose: "Close",
+    legendEmpty: "Neither task is done yet. It's all still ahead!",
+    legendHalf: "One of two tasks is done. Keep going!",
+    legendFull: "Both tasks are done. Time for tangerines!",
   },
   guide: {
     skip: "Skip",

@@ -2,12 +2,7 @@ import { HStack } from "@/ui/hstack";
 import { VStack } from "@/ui/vstack";
 import { useTranslation } from "react-i18next";
 import { memo } from "react";
-import {
-  AppButton,
-  AutoGrowingTextarea,
-  ImagePicker,
-  KeyboardAwareGroup,
-} from "../../common";
+import { AppButton, AutoGrowingTextarea, ImagePicker } from "../../common";
 import { ImageData } from "@/types";
 
 interface MonthPhotoFormProps {
@@ -15,6 +10,7 @@ interface MonthPhotoFormProps {
   image: ImageData | null;
   isImageLoading: boolean;
   onTextChange: (text: string) => void;
+  autoFocus?: boolean;
   onImageChange: (image: ImageData) => void;
   onSubmit: () => void;
   onCancel: () => void;
@@ -27,6 +23,7 @@ export const MonthPhotoForm = memo(
     image,
     isImageLoading,
     onTextChange,
+    autoFocus = false,
     onImageChange,
     onSubmit,
     onCancel,
@@ -43,11 +40,12 @@ export const MonthPhotoForm = memo(
           setImage={onImageChange}
           image={image}
         />
-        <KeyboardAwareGroup>
+        <VStack className="w-full">
           <AutoGrowingTextarea
             placeholder={t("screens.tasksOfTheDay.textareaPlaceholder")}
             value={text}
             onChangeText={onTextChange}
+            autoFocus={autoFocus}
             containerStyle={{ marginTop: 16 }}
           />
           <HStack className="mt-2 w-full gap-3">
@@ -65,7 +63,7 @@ export const MonthPhotoForm = memo(
               className="min-w-0 flex-1 basis-0"
             />
           </HStack>
-        </KeyboardAwareGroup>
+        </VStack>
       </VStack>
     );
   },

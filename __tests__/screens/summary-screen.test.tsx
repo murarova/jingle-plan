@@ -99,7 +99,7 @@ describe("SummaryScreen", () => {
         screen.getByPlaceholderText(TEXTAREA_PLACEHOLDER),
         "Updated health reflection"
       );
-      fireEvent.press(screen.getByText("Готово"));
+      fireEvent.press(screen.getByText("Зберегти"));
 
       await waitFor(() => {
         expect(saveTaskByCategoryTrigger).toHaveBeenCalledWith(

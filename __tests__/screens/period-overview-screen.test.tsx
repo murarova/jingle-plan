@@ -1,5 +1,6 @@
 import React from "react";
-import { fireEvent, screen } from "@testing-library/react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 import PeriodOverviewScreen from "../../screens/period-overview-screen";
 import { renderWithProviders } from "../utils/render";
 import { loggedInPreloadedState } from "../utils/day-task-helpers";
@@ -64,7 +65,8 @@ jest.mock("../../hooks/useIAP", () => ({
 }));
 
 describe("PeriodOverviewScreen", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    await AsyncStorage.clear();
     resetNavigationMocks();
     mockRefresh.mockClear();
     mockUseCalendarDayManager.mockReturnValue({
@@ -102,9 +104,12 @@ describe("PeriodOverviewScreen", () => {
     });
     expect(screen.getByText("Відкрий усі дні з Jingle Plan+")).toBeTruthy();
     expect(screen.getByText("Оформити підписку")).toBeTruthy();
+    expect(
+      screen.queryByText("Жодне завдання ще не виконано. Все попереду!")
+    ).toBeNull();
   });
 
-  it("hides the paywall banner on a previous year", () => {
+  it("hides the paywall banner on a previous year", async () => {
     renderWithProviders(<PeriodOverviewScreen />, {
       preloadedState: {
         ...loggedInPreloadedState,
@@ -115,9 +120,12 @@ describe("PeriodOverviewScreen", () => {
       },
     });
     expect(screen.queryByText("Відкрий усі дні з Jingle Plan+")).toBeNull();
+    expect(
+      await screen.findByText("Жодне завдання ще не виконано. Все попереду!")
+    ).toBeTruthy();
   });
 
-  it("hides the paywall banner for subscribers", () => {
+  it("hides the paywall banner for subscribers", async () => {
     mockUseIAP.mockReturnValue({
       isSubscriber: true,
       isSubscriptionResolved: true,
@@ -127,6 +135,41 @@ describe("PeriodOverviewScreen", () => {
       preloadedState: currentSeasonState,
     });
     expect(screen.queryByText("Відкрий усі дні з Jingle Plan+")).toBeNull();
+    expect(
+      await screen.findByText("Жодне завдання ще не виконано. Все попереду!")
+    ).toBeTruthy();
+    expect(
+      screen.getByText("Одне з двох завдань виконано. Так тримати!")
+    ).toBeTruthy();
+    expect(screen.getByText("Обидва завдання виконані. Можна їсти мандаринки!")).toBeTruthy();
+  });
+
+  it("shows the legend title and keeps the legend hidden once it is closed", async () => {
+    mockUseIAP.mockReturnValue({
+      isSubscriber: true,
+      isSubscriptionResolved: true,
+    });
+    const storageKey = "@calendar_legend_dismissed:test-uid";
+
+    const first = renderWithProviders(<PeriodOverviewScreen />, {
+      preloadedState: currentSeasonState,
+    });
+    expect(await screen.findByText("Що означають кола?")).toBeTruthy();
+
+    fireEvent.press(screen.getByLabelText("Закрити"));
+    expect(screen.queryByText("Що означають кола?")).toBeNull();
+    await waitFor(async () =>
+      expect(await AsyncStorage.getItem(storageKey)).toBe("true")
+    );
+
+    first.unmount();
+    renderWithProviders(<PeriodOverviewScreen />, {
+      preloadedState: currentSeasonState,
+    });
+    expect(screen.getByText("CalendarMock")).toBeTruthy();
+    await waitFor(() =>
+      expect(screen.queryByText("Що означають кола?")).toBeNull()
+    );
   });
 
   it("navigates to the paywall screen from the banner", () => {

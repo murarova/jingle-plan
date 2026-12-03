@@ -2,6 +2,7 @@ export default {
   common: {
     back: "Назад",
     pickPhoto: "Додати фото",
+    photo: "Фото",
     pickAnother: "Вибрати інше",
     done: "Виконано",
     goToTheMainScreen: "На головну",
@@ -33,7 +34,7 @@ export default {
     logout: "Вийти",
     deleteAccount: "Видалити акаунт",
     error: "Помилка",
-    submitBtnText: "Готово",
+    submitBtnText: "Зберегти",
     welcome: "Ласкаво просимо",
     year: "Рік",
     manageSubscription: "Керувати підпискою",
@@ -42,6 +43,11 @@ export default {
   },
   calendar: {
     lockedDayMessage: "Цей день відкриється {{date}}.",
+    legendTitle: "Що означають кола?",
+    legendClose: "Закрити",
+    legendEmpty: "Жодне завдання ще не виконано. Все попереду!",
+    legendHalf: "Одне з двох завдань виконано. Так тримати!",
+    legendFull: "Обидва завдання виконані. Можна їсти мандаринки!",
   },
   guide: {
     skip: "Пропустити",
@@ -179,6 +185,12 @@ export default {
     exitAppMessage: "Ви хочете вийти із застосунку?",
     exitAppConfirm: "Вийти",
   },
+  appUpdate: {
+    title: "Доступне оновлення",
+    message: "Оновіть додаток, якщо хочете користуватися новими можливостями.",
+    button: "Оновити",
+    later: "Не зараз",
+  },
   errors: {
     emptyText: "Текстове поле не може бути порожнім",
     emptyImage: "Будь ласка, оберіть зображення",
@@ -270,7 +282,7 @@ export default {
       dayTitle: "Завдання дня",
       moodTitle: "Завдання для настрою",
       textareaPlaceholder: "Напишить щось тут",
-      submitBtnText: "Готово",
+      submitBtnText: "Зберегти",
       editBtnText: "Редагувати",
       taskResult: "Відповідь",
       addPlanItem: "Додати пункт плану",

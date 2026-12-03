@@ -4,6 +4,7 @@ import { Divider } from "@/ui/divider";
 import { Button, ButtonText } from "@/ui/button";
 import { Box } from "@/ui/box";
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import { ActionButtons, AnimatedView, Loader } from "../../common";
 
 interface MoodViewProps {
@@ -23,7 +24,10 @@ export const MoodView = memo(
     isEditable,
     onEdit,
     onDelete,
-  }: MoodViewProps) => (
+  }: MoodViewProps) => {
+    const { t } = useTranslation();
+
+    return (
     <Box>
       {text && (
         <>
@@ -34,29 +38,30 @@ export const MoodView = memo(
         </>
       )}
 
-      {image && (
-        <Box className="flex-1">
+      {image?.uri ? (
+        <Box>
           {isImageLoading && (
-            <Box
-              className="absolute bg-blueGray-100 opacity-60 top-0 bottom-0 left-0 right-0 z-2">
+            <Box className="absolute bg-blueGray-100 opacity-60 top-0 bottom-0 left-0 right-0 z-2">
               <Loader size="large" />
             </Box>
           )}
           <AnimatedView style={{ zIndex: 1 }} show={!isImageLoading}>
-              <Box className="h-[300px] w-full">
+            <Box className="h-[300px] w-full">
               <Image
                 size="full"
-                src={image?.uri}
+                source={{ uri: image.uri }}
+                alt={t("common.photo")}
                 resizeMode="contain"
               />
             </Box>
           </AnimatedView>
         </Box>
-      )}
+      ) : null}
 
       {isEditable && <ActionButtons onEdit={onEdit} onDelete={onDelete} />}
     </Box>
-  )
+    );
+  },
 );
 
 MoodView.displayName = "MoodView";

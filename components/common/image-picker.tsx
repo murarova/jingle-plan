@@ -2,9 +2,11 @@ import { Image } from "@/ui/image";
 import { ButtonText, Button } from "@/ui/button";
 import { Box } from "@/ui/box";
 import * as ExpoImagePicker from "expo-image-picker";
+import { ImageIcon } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import uuid from "react-native-uuid";
 import { Loader } from "./loader";
+import { colors } from "@/constants/colors";
 import { ImageData } from "@/types";
 import { resizeImageForUpload } from "@/utils/resize-image";
 
@@ -54,22 +56,32 @@ export const ImagePicker: React.FC<ImagePickerProps> = ({
     });
   };
 
-  const showPreview = Boolean(image) || isImageLoading;
+  const uri = image?.uri;
+  const showPreview = Boolean(uri) || isImageLoading;
 
   return (
     <Box>
       {showPreview && (
         <Box className="relative h-[300px] w-full overflow-hidden rounded-lg bg-ivory-badge">
-          {image && (
+          {uri ? (
             <Image
               size="full"
-              source={{ uri: image.uri }}
+              source={{ uri }}
+              alt={t("common.photo")}
               onLoadEnd={() => setIsImageLoading(false)}
               onError={() => setIsImageLoading(false)}
               resizeMode="contain"
             />
-          )}
+          ) : null}
           {isImageLoading && <Loader size="large" absolute />}
+        </Box>
+      )}
+      {edit && !showPreview && (
+        <Box
+          className="h-[300px] w-full items-center justify-center rounded-lg border border-dashed border-ivory-line bg-ivory-badge"
+          accessible={false}
+        >
+          <ImageIcon size={48} color={colors.secondaryText} />
         </Box>
       )}
       {edit && (
@@ -80,7 +92,7 @@ export const ImagePicker: React.FC<ImagePickerProps> = ({
           isDisabled={isImageLoading}
         >
           <ButtonText>
-            {image ? t("common.pickAnother") : t("common.pickPhoto")}
+            {uri ? t("common.pickAnother") : t("common.pickPhoto")}
           </ButtonText>
         </Button>
       )}

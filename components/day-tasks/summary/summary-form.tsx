@@ -3,11 +3,7 @@ import { VStack } from "@/ui/vstack";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { HappySlider } from "./happy-slider";
-import {
-  AppButton,
-  AutoGrowingTextarea,
-  KeyboardAwareGroup,
-} from "../../common";
+import { AppButton, AutoGrowingTextarea } from "../../common";
 
 interface SummaryFormProps {
   text: string;
@@ -16,6 +12,7 @@ interface SummaryFormProps {
   onRateChange: (rate: number) => void;
   onSubmit: () => void;
   onCancel: () => void;
+  autoFocus?: boolean;
 }
 
 export const SummaryForm = memo(
@@ -26,16 +23,18 @@ export const SummaryForm = memo(
     onRateChange,
     onSubmit,
     onCancel,
+    autoFocus = false,
   }: SummaryFormProps) => {
     const { t } = useTranslation();
 
     return (
       <VStack space="md" className="w-full">
         <HappySlider rate={rate} setRate={onRateChange} isDisabled={false} />
-        <KeyboardAwareGroup>
+        <VStack className="w-full">
           <AutoGrowingTextarea
             value={text}
             onChangeText={onTextChange}
+            autoFocus={autoFocus}
             placeholder={t("screens.tasksOfTheDay.textareaPlaceholder")}
           />
           <HStack className="mt-2 w-full gap-3">
@@ -51,10 +50,10 @@ export const SummaryForm = memo(
               className="min-w-0 flex-1 basis-0"
             />
           </HStack>
-        </KeyboardAwareGroup>
+        </VStack>
       </VStack>
     );
-  }
+  },
 );
 
 SummaryForm.displayName = "SummaryForm";
