@@ -2,9 +2,11 @@ import { Image } from "@/ui/image";
 import { ButtonText, Button } from "@/ui/button";
 import { Box } from "@/ui/box";
 import * as ExpoImagePicker from "expo-image-picker";
+import { ImageIcon } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import uuid from "react-native-uuid";
 import { Loader } from "./loader";
+import { colors } from "@/constants/colors";
 import { ImageData } from "@/types";
 import { resizeImageForUpload } from "@/utils/resize-image";
 
@@ -72,6 +74,14 @@ export const ImagePicker: React.FC<ImagePickerProps> = ({
             />
           ) : null}
           {isImageLoading && <Loader size="large" absolute />}
+        </Box>
+      )}
+      {edit && !showPreview && (
+        <Box
+          className="h-[300px] w-full items-center justify-center rounded-lg border border-dashed border-ivory-line bg-ivory-badge"
+          accessible={false}
+        >
+          <ImageIcon size={48} color={colors.secondaryText} />
         </Box>
       )}
       {edit && (

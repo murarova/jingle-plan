@@ -1,4 +1,5 @@
 import { Alert, Linking, Platform } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import Constants from "expo-constants";
 import i18n from "@/i18n/i18n";
 import {
@@ -7,6 +8,7 @@ import {
 } from "@/utils/open-play-store";
 
 const IOS_BUNDLE_ID = "com.murarova.adventCalendar";
+const PROMPTED_VERSION_KEY = "@app_update_prompted_version";
 
 function isNewerVersion(latest: string, installed: string) {
   const parts = (version: string) =>
@@ -77,10 +79,23 @@ export async function promptAppUpdateIfNeeded() {
   }
 
   try {
+    const promptedVersion = await AsyncStorage.getItem(PROMPTED_VERSION_KEY);
+
+    // Show the prompt once per published version: skip if already shown for
+    // this version or a newer one.
+    const shouldPrompt = (latest: string) =>
+      isNewerVersion(latest, installed) &&
+      (!promptedVersion || isNewerVersion(latest, promptedVersion));
+
+    const prompt = (latest: string, onUpdate: () => void) => {
+      AsyncStorage.setItem(PROMPTED_VERSION_KEY, latest).catch(() => {});
+      showUpdatePrompt(onUpdate);
+    };
+
     if (Platform.OS === "ios") {
       const release = await fetchIosRelease();
-      if (release && isNewerVersion(release.version, installed)) {
-        showUpdatePrompt(() => {
+      if (release && shouldPrompt(release.version)) {
+        prompt(release.version, () => {
           Linking.openURL(release.url).catch(() => {});
         });
       }
@@ -89,8 +104,8 @@ export async function promptAppUpdateIfNeeded() {
 
     if (Platform.OS === "android") {
       const latest = await fetchAndroidVersion();
-      if (latest && isNewerVersion(latest, installed)) {
-        showUpdatePrompt(() => {
+      if (latest && shouldPrompt(latest)) {
+        prompt(latest, () => {
           openPlayStoreListing().catch(() => {});
         });
       }

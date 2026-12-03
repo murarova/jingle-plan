@@ -43,6 +43,8 @@ export default {
   },
   calendar: {
     lockedDayMessage: "Цей день відкриється {{date}}.",
+    legendTitle: "Що означають кола?",
+    legendClose: "Закрити",
     legendEmpty: "Жодне завдання ще не виконано. Все попереду!",
     legendHalf: "Одне з двох завдань виконано. Так тримати!",
     legendFull: "Обидва завдання виконані. Можна їсти мандаринки!",

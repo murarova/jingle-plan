@@ -75,11 +75,11 @@ const DayOverviewScreen: React.FC<Props> = memo(({ route, navigation }) => {
       <Box className="flex-1 gap-5 px-4 pt-5">
         {dayTasks ? (
           <>
-            <ProgressBar total={total} t={t} />
             <TasksList
               {...dayTasks.config}
               currentDay={currentDay}
               userData={userData}
+              header={<ProgressBar total={total} t={t} />}
             />
           </>
         ) : (

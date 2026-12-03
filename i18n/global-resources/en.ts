@@ -207,6 +207,8 @@ export default {
   },
   calendar: {
     lockedDayMessage: "This day unlocks on {{date}}.",
+    legendTitle: "What do the circles mean?",
+    legendClose: "Close",
     legendEmpty: "Neither task is done yet. It's all still ahead!",
     legendHalf: "One of two tasks is done. Keep going!",
     legendFull: "Both tasks are done. Time for tangerines!",

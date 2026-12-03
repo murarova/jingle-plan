@@ -13,9 +13,11 @@ import {
   Text,
   TextInput,
   View,
+  useWindowDimensions,
   type BlurEvent,
   type FocusEvent,
   type LayoutChangeEvent,
+  type TextInputContentSizeChangeEvent,
   type TextInputSelectionChangeEvent,
   type StyleProp,
   type TextInputInstance,
@@ -30,9 +32,12 @@ import { textareaText } from "./styles";
 
 const FOCUS_BORDER = "#737373";
 const AUTO_FOCUS_DELAY = 50;
+const MAX_HEIGHT_RATIO = 0.4;
 
 type Props = Omit<TextInputProps, "multiline" | "style"> & {
   minHeight?: number;
+  /** Height after which the field stops growing and scrolls internally. Defaults to 40% of the window height. */
+  maxHeight?: number;
   style?: StyleProp<TextStyle>;
   containerStyle?: StyleProp<ViewStyle>;
   expandable?: boolean;
@@ -46,6 +51,7 @@ export const AutoGrowingTextarea = memo(
         style,
         containerStyle,
         minHeight = 176,
+        maxHeight: maxHeightProp,
         expandable = true,
         scrollable = false,
         autoFocus = false,
@@ -55,6 +61,7 @@ export const AutoGrowingTextarea = memo(
         onChangeText,
         onFocus,
         onLayout,
+        onContentSizeChange,
         onSelectionChange,
         placeholderTextColor = colors.secondaryText,
         ...rest
@@ -65,6 +72,12 @@ export const AutoGrowingTextarea = memo(
       const [isFocused, setIsFocused] = useState(false);
       const [isExpanded, setIsExpanded] = useState(false);
       const [cursor, setCursor] = useState<TextSelection | null>(null);
+      const [isCapped, setIsCapped] = useState(false);
+      const { height: windowHeight } = useWindowDimensions();
+      const maxHeight = Math.max(
+        maxHeightProp ?? windowHeight * MAX_HEIGHT_RATIO,
+        minHeight,
+      );
       const inputRef = useRef<TextInputInstance | null>(null);
       const autoFocusPendingRef = useRef(autoFocus);
       const autoFocusTimerRef = useRef<
@@ -132,6 +145,14 @@ export const AutoGrowingTextarea = memo(
         [onSelectionChange],
       );
 
+      const handleContentSizeChange = useCallback(
+        (event: TextInputContentSizeChangeEvent) => {
+          onContentSizeChange?.(event);
+          setIsCapped(event.nativeEvent.contentSize.height > maxHeight);
+        },
+        [maxHeight, onContentSizeChange],
+      );
+
       const handleBlur = useCallback(
         (event: BlurEvent) => {
           setIsFocused(false);
@@ -182,7 +203,7 @@ export const AutoGrowingTextarea = memo(
               <Text
                 accessible={false}
                 importantForAccessibility="no"
-                style={[inputStyle, styles.mirror, { minHeight }]}
+                style={[inputStyle, styles.mirror, { minHeight, maxHeight }]}
               >
                 {`${text}\u200b`}
               </Text>
@@ -195,11 +216,12 @@ export const AutoGrowingTextarea = memo(
               onFocus={handleFocus}
               onBlur={handleBlur}
               onLayout={handleLayout}
+              onContentSizeChange={handleContentSizeChange}
               onSelectionChange={handleSelectionChange}
               selection={cursor ?? undefined}
               placeholderTextColor={placeholderTextColor}
               multiline
-              scrollEnabled={scrollable}
+              scrollEnabled={scrollable || isCapped}
               style={
                 scrollable
                   ? [inputStyle, style, { height: minHeight }]

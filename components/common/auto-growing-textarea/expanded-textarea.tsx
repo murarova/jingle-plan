@@ -156,5 +156,6 @@ const styles = StyleSheet.create({
     ...textareaText,
     flex: 1,
     paddingVertical: 12,
+    marginBottom: 16,
   },
 });

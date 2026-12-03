@@ -1,4 +1,5 @@
 import { Alert, Linking, Platform } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { promptAppUpdateIfNeeded } from "../../utils/prompt-app-update";
 
 jest.mock("expo-constants", () => ({
@@ -16,7 +17,8 @@ describe("promptAppUpdateIfNeeded", () => {
   const alert = jest.spyOn(Alert, "alert");
   const openURL = jest.spyOn(Linking, "openURL");
 
-  beforeEach(() => {
+  beforeEach(async () => {
+    await AsyncStorage.clear();
     fetchMock.mockReset();
     alert.mockReset();
     alert.mockImplementation(() => {});
@@ -58,7 +60,7 @@ describe("promptAppUpdateIfNeeded", () => {
 
     expect(alert).toHaveBeenCalledWith(
       "Доступне оновлення",
-      "З'явилась нова версія застосунку. Оновіть її, якщо хочете користуватися новими можливостями.",
+      "Оновіть додаток, якщо хочете користуватися новими можливостями.",
       expect.any(Array),
     );
 
@@ -116,5 +118,35 @@ describe("promptAppUpdateIfNeeded", () => {
     await promptAppUpdateIfNeeded();
 
     expect(alert).not.toHaveBeenCalled();
+  });
+
+  it("prompts only once per published version", async () => {
+    Object.defineProperty(Platform, "OS", {
+      configurable: true,
+      get: () => "ios",
+    });
+    const mockRelease = (version: string) =>
+      fetchMock.mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          results: [
+            {
+              version,
+              trackViewUrl: "https://apps.apple.com/app/id42",
+            },
+          ],
+        }),
+      });
+
+    mockRelease("2.0.0");
+    await promptAppUpdateIfNeeded();
+    expect(alert).toHaveBeenCalledTimes(1);
+
+    await promptAppUpdateIfNeeded();
+    expect(alert).toHaveBeenCalledTimes(1);
+
+    mockRelease("2.1.0");
+    await promptAppUpdateIfNeeded();
+    expect(alert).toHaveBeenCalledTimes(2);
   });
 });
