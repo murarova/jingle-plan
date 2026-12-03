@@ -11,9 +11,14 @@ jest.mock("../../screens/day-overview-screen/hooks/useDayTasks", () => ({
 }));
 
 jest.mock("../../components/tasks/tasks-list", () => ({
-  TasksList: () => {
-    const { Text } = require("react-native");
-    return <Text>TasksListMock</Text>;
+  TasksList: ({ header }: { header?: React.ReactNode }) => {
+    const { Text, View } = require("react-native");
+    return (
+      <View>
+        {header}
+        <Text>TasksListMock</Text>
+      </View>
+    );
   },
 }));
 
