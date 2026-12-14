@@ -26,7 +26,7 @@ export const TASK_CATEGORY = {
   GOALS: "goals",
 } as const;
 
-export const MAX_PLANS_AMOUNT = 10;
+export const MAX_PLANS_AMOUNT = 12;
 
 export enum PlansViewOptions {
   context = "context",
