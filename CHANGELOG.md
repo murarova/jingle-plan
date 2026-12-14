@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.1](https://github.com/murarova/jingle-plan/compare/jingle-plan-v1.14.0...jingle-plan-v1.14.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* increase maximum plans amount to 12 ([#102](https://github.com/murarova/jingle-plan/issues/102)) ([6979825](https://github.com/murarova/jingle-plan/commit/6979825463a046a72a9895a57aa4ce7992ff8bda))
+
 ## [1.14.0](https://github.com/murarova/jingle-plan/compare/jingle-plan-v1.13.0...jingle-plan-v1.14.0) (2026-12-03)
 
 
